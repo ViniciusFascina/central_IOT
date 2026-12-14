@@ -1,0 +1,20 @@
+# Hub / Python
+hub/venv/
+hub/__pycache__/
+hub/**/__pycache__/
+hub/config.local.yaml
+hub/hub.db
+
+# Flutter
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/build/
+app/ios/Pods/
+app/android/.gradle/
+
+# Saídas do tinytuya wizard (contêm chaves da API Tuya e local_keys)
+hub/devices.json
+hub/snapshot.json
+hub/tinytuya.json
+hub/tuya-raw.json

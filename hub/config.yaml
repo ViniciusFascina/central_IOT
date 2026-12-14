@@ -1,0 +1,43 @@
+# Configuração do hub central de IoT
+# Copie este arquivo para config.local.yaml e preencha com seus dados reais
+# (config.local.yaml deve ficar fora do git — veja .gitignore)
+
+mqtt:
+  broker_host: "192.168.1.10"   # IP do Mosquitto na sua rede local
+  broker_port: 1883
+  username: null                 # opcional
+  password: null                 # opcional
+  # Prefixo usado pelo Zigbee2MQTT / Tasmota / ESPHome
+  base_topics:
+    zigbee2mqtt: "zigbee2mqtt"
+    tasmota: "tasmota"
+    esphome: "esphome"
+
+hue:
+  bridge_ip: "192.168.1.20"      # IP da Hue Bridge (deixe null para auto-descoberta)
+  # username/app_key é gerado no primeiro pareamento (apertando o botão físico da bridge)
+  app_key: null
+
+tuya:
+  # Cada dispositivo Tuya "local" precisa de device_id + local_key + ip
+  # Extraia esses dados com a ferramenta wizard do tinytuya (tinytuya wizard)
+  devices:
+    - name: "Tomada Sala"
+      device_id: "SEU_DEVICE_ID_AQUI"
+      local_key: "SUA_LOCAL_KEY_AQUI"
+      ip: "192.168.1.30"
+      version: "3.4"
+
+magic_home:
+  # Descubra o IP de cada controlador com: flux_led -s
+  devices:
+    - name: "Fita LED Quarto"
+      ip: "192.168.0.135"
+      id: "C890A83ABD99"   # opcional, só informativo (MAC do scan)
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+
+database:
+  path: "hub.db"
